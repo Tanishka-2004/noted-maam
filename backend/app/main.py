@@ -7,6 +7,7 @@ from typing import Any
 
 import boto3
 import redis
+from botocore.config import Config
 from botocore.exceptions import ClientError
 from fastapi import Depends, FastAPI, Request, status
 from fastapi.middleware.cors import CORSMiddleware
@@ -50,6 +51,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
             aws_access_key_id=settings.MINIO_ROOT_USER,
             aws_secret_access_key=settings.MINIO_ROOT_PASSWORD,
             region_name="us-east-1",
+            config=Config(connect_timeout=1, read_timeout=1, retries={"max_attempts": 0}),
         )
         # Check if bucket exists, create if not
         try:
@@ -116,7 +118,12 @@ app = FastAPI(title=settings.PROJECT_NAME, version=settings.VERSION, lifespan=li
 # Enable CORS for standard UI dashboards
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost:3001",
+        "http://127.0.0.1:3001",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

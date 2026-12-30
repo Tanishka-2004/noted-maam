@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import "../styles/globals.css";
 import { AuthProvider } from "../features/auth/auth-provider";
 import { AppModeProvider } from "../context/AppModeContext";
+import { ProfileProvider } from "../context/ProfileContext";
 import { LiveMeetingProvider } from "../context/LiveMeetingContext";
 import { LiveMeetingBar } from "../components/LiveMeetingBar";
 import { LiveMeetingModal } from "../components/LiveMeetingModal";
@@ -22,11 +23,13 @@ export default function RootLayout({
       <body className="antialiased bg-[#4A1724] text-[#FBF8F1] selection:bg-[#681F32] selection:text-[#FBF8F1]">
         <AuthProvider>
           <AppModeProvider>
-            <LiveMeetingProvider>
-              {children}
-              <LiveMeetingBar />
-              <LiveMeetingModal />
-            </LiveMeetingProvider>
+            <ProfileProvider>
+              <LiveMeetingProvider>
+                {children}
+                <LiveMeetingBar />
+                <LiveMeetingModal />
+              </LiveMeetingProvider>
+            </ProfileProvider>
           </AppModeProvider>
         </AuthProvider>
       </body>

@@ -6,6 +6,7 @@ import { Navigation } from "../../../components/Navigation";
 import { TrustBadge } from "../../../components/TrustBadge";
 import { ProvenanceDrawer, ProvenanceData } from "../../../components/ProvenanceDrawer";
 import { useAppMode } from "../../../context/AppModeContext";
+import { useProfile } from "../../../context/ProfileContext";
 import { 
   Activity, 
   Clock, 
@@ -24,6 +25,7 @@ import {
 
 export default function AppHomePage() {
   const { mode } = useAppMode();
+  const { activeProfile, profiles, setProfileById } = useProfile();
   const [activeProvenance, setActiveProvenance] = useState<ProvenanceData | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -66,10 +68,26 @@ export default function AppHomePage() {
               <Sparkles className="w-4 h-4 text-[#FBF8F1]" />
               <span>Daily Executive Briefing</span>
             </div>
-            <h1 className="text-3xl font-extrabold text-[#FBF8F1] tracking-tight font-display">Good morning, Tanishka.</h1>
+            <h1 className="text-3xl font-extrabold text-[#FBF8F1] tracking-tight font-display">Good morning, {activeProfile.firstName}.</h1>
             <p className="text-xs text-[#E9DFCE] font-medium mt-1">
+              <strong className="text-[#FBF8F1]">{activeProfile.roleTitle}</strong> · {activeProfile.focusArea} —{" "}
               {mode === "DEMO" ? "3 items require your operational attention today." : "Connected to workspace database. Upload recordings to generate verified task commitments."}
             </p>
+            <div className="flex flex-wrap items-center gap-1.5 mt-3">
+              {profiles.map((prof) => (
+                <button
+                  key={prof.id}
+                  onClick={() => setProfileById(prof.id)}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all ${
+                    prof.id === activeProfile.id
+                      ? "bg-[#FBF8F1] text-[#4A1724] border-[#FBF8F1]"
+                      : "bg-[#5C1D2D] text-[#E9DFCE] border-[#7A2940] hover:bg-[#681F32]"
+                  }`}
+                >
+                  {prof.firstName} ({prof.workspaceRole})
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="flex items-center gap-3">

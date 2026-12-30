@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Navigation } from "../../../components/Navigation";
 import { DemoModeBanner } from "../../../components/DemoModeBanner";
 import { useAppMode } from "../../../context/AppModeContext";
+import { useProfile } from "../../../context/ProfileContext";
 import { 
   Settings, 
   Users, 
@@ -20,6 +21,7 @@ import {
 
 export default function AppSettingsPage() {
   const { mode } = useAppMode();
+  const { activeProfile, profiles, setProfileById } = useProfile();
   const [activeTab, setActiveTab] = useState<"members" | "recording" | "integrations" | "audit">("audit");
 
   const demoAuditEvents = [
@@ -158,13 +160,43 @@ export default function AppSettingsPage() {
         {/* Members */}
         {activeTab === "members" && (
           <div className="p-6 rounded-2xl bg-[#5C1D2D] border border-[#7A2940] space-y-4 shadow-md">
-            <h2 className="text-xs font-bold text-[#FBF8F1] uppercase tracking-wider">Workspace Members & Access Control</h2>
-            <div className="p-4 rounded-xl bg-[#4A1724] border border-[#681F32] flex items-center justify-between text-xs text-[#FBF8F1]">
-              <div>
-                <div className="font-bold">Tanishka (You)</div>
-                <div className="text-[#E9DFCE] text-[11px]">Workspace Owner · Full Administrator</div>
-              </div>
-              <span className="text-[10px] bg-[#5C1D2D] border border-[#7A2940] px-2.5 py-1 rounded font-bold">OWNER</span>
+            <h2 className="text-xs font-bold text-[#FBF8F1] uppercase tracking-wider">Workspace Profiles &amp; Access Control</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {profiles.map((prof) => {
+                const isActive = prof.id === activeProfile.id;
+                return (
+                  <div
+                    key={prof.id}
+                    className={`p-4 rounded-xl border flex items-center justify-between gap-3 text-xs text-[#FBF8F1] ${
+                      isActive ? "bg-[#681F32] border-[#FBF8F1]" : "bg-[#4A1724] border-[#681F32]"
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className={`w-8 h-8 rounded-full font-extrabold flex items-center justify-center ${prof.accentColor}`}>
+                        {prof.initials}
+                      </span>
+                      <div>
+                        <div className="font-bold">
+                          {prof.name} {isActive ? "(Active)" : ""}
+                        </div>
+                        <div className="text-[#E9DFCE] text-[11px]">
+                          {prof.roleTitle} · {prof.workspaceRole.toUpperCase()}
+                        </div>
+                      </div>
+                    </div>
+                    {isActive ? (
+                      <span className="text-[10px] bg-[#FBF8F1] text-[#4A1724] px-2.5 py-1 rounded font-bold">ACTIVE</span>
+                    ) : (
+                      <button
+                        onClick={() => setProfileById(prof.id)}
+                        className="text-[11px] bg-[#5C1D2D] hover:bg-[#7A2940] border border-[#7A2940] px-3 py-1.5 rounded-lg font-bold"
+                      >
+                        Switch Profile
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}

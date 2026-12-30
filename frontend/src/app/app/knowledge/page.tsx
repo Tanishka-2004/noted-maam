@@ -202,7 +202,18 @@ export default function AppKnowledgePage() {
                   className="w-full bg-transparent border-none outline-none text-[#FBF8F1] text-sm font-medium placeholder:text-[#E9DFCE]/60"
                 />
                 <button
-                  onClick={() => setActiveSearchMode(query.trim() ? "ANSWERABLE" : "UNKNOWN")}
+                  onClick={() => {
+                    const q = query.trim().toLowerCase();
+                    if (!q) {
+                      setActiveSearchMode("UNKNOWN");
+                    } else if (/(conflict|telemetry|audit|disagree|sarah)/i.test(q)) {
+                      setActiveSearchMode("CONFLICTING");
+                    } else if (/(launch|october|oct|nova|alpha|openapi|rohan|aarohi|regression|rahul|date)/i.test(q)) {
+                      setActiveSearchMode("ANSWERABLE");
+                    } else {
+                      setActiveSearchMode("UNKNOWN");
+                    }
+                  }}
                   className="px-5 py-2 rounded-xl bg-[#FBF8F1] text-[#4A1724] font-bold text-xs shrink-0 hover:bg-[#F7F1E5]"
                 >
                   Search Memory
@@ -219,8 +230,15 @@ export default function AppKnowledgePage() {
               {activeSearchMode === "ANSWERABLE" && (
                 <div className="p-4 rounded-xl bg-[#4A1724] border border-[#681F32] text-[#FBF8F1] text-sm leading-relaxed font-medium">
                   {mode === "DEMO"
-                    ? "The launch target date is October 19th, confirmed by Rahul Sharma during the Q3 Architecture Sync to accommodate security telemetry compliance."
+                    ? "The launch target date is October 19th, confirmed by Rahul Sharma during the Q3 Architecture Sync (32:35) to accommodate security telemetry compliance."
                     : (query ? `Results returned for query: "${query}" from workspace memory.` : "Enter a search query to search live workspace memory.")}
+                </div>
+              )}
+
+              {activeSearchMode === "CONFLICTING" && (
+                <div className="p-4 rounded-xl bg-amber-950/70 border border-amber-500/40 text-amber-100 text-xs space-y-1 font-medium">
+                  <strong>Conflicting evidence detected across workspace meetings.</strong>
+                  <p className="text-amber-200/90">Rahul Sharma proposed October 19th as the target launch date, while Sarah Jenkins flagged an overlapping security telemetry audit window on October 15th.</p>
                 </div>
               )}
 

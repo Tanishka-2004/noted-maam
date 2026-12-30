@@ -7,6 +7,7 @@ import { TrustBadge } from "../../../components/TrustBadge";
 import { useAppMode } from "../../../context/AppModeContext";
 import { useLiveMeeting } from "../../../context/LiveMeetingContext";
 import { fetchLiveMeetings, RealMeeting } from "../../../lib/api-client";
+import { DEMO_MEETINGS } from "../../../lib/demo-meetings";
 import { 
   Video, 
   Inbox, 
@@ -34,45 +35,7 @@ export default function AppMeetingsPage() {
     }
   }, [mode]);
 
-  const demoMeetings = [
-    {
-      id: "demo-meeting-1",
-      title: "Q3 Engineering Architecture & Auth Gateway Sync",
-      project: "Project Alpha",
-      projectId: "proj_alpha",
-      status: "READY" as const,
-      duration: "42 min",
-      date: "2026-07-10 14:30 UTC",
-      participants: 4,
-      actionsCount: 3,
-      decisionsCount: 2,
-    },
-    {
-      id: "meeting-unassigned-1",
-      title: "Client Requirements Ingestion — Post-Mortem",
-      project: "Unassigned Inbox",
-      projectId: null,
-      status: "READY" as const,
-      duration: "28 min",
-      date: "2026-07-09 11:00 UTC",
-      participants: 3,
-      actionsCount: 2,
-      decisionsCount: 1,
-    },
-    {
-      id: "meeting-partial-1",
-      title: "Security & Telemetry Compliance Review",
-      project: "Project Alpha",
-      projectId: "proj_alpha",
-      status: "PARTIAL" as const,
-      duration: "55 min",
-      date: "2026-07-08 09:15 UTC",
-      participants: 5,
-      actionsCount: 0,
-      decisionsCount: 1,
-      partialNotice: "Transcript available — Action extraction temporarily failed."
-    }
-  ];
+  const demoMeetings = DEMO_MEETINGS;
 
   const meetings = mode === "DEMO" ? demoMeetings : realMeetings.map(rm => ({
     id: rm.id,

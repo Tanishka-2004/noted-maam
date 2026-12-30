@@ -22,10 +22,12 @@ body {
 }
 
 /* Typography styles */
-h1, h2, h3, .font-display {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.02em;
-  color: #FBF8F1;
+@layer base {
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.02em;
+    color: #FBF8F1;
+  }
 }
 
 /* Burgundy Container Panels */

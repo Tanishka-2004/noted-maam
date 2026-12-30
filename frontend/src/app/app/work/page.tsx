@@ -6,6 +6,7 @@ import { Navigation } from "../../../components/Navigation";
 import { TrustBadge } from "../../../components/TrustBadge";
 import { ProvenanceDrawer, ProvenanceData } from "../../../components/ProvenanceDrawer";
 import { useAppMode } from "../../../context/AppModeContext";
+import { useProfile } from "../../../context/ProfileContext";
 import { 
   CheckSquare, 
   ShieldCheck, 
@@ -20,6 +21,7 @@ import {
 
 export default function AppWorkPage() {
   const { mode } = useAppMode();
+  const { activeProfile } = useProfile();
   const [activeTab, setActiveTab] = useState<"verification" | "my-tasks" | "conflicts">("verification");
   const [activeProvenance, setActiveProvenance] = useState<ProvenanceData | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -233,16 +235,49 @@ export default function AppWorkPage() {
         )}
 
         {activeTab === "my-tasks" && (
-          <div className="p-8 rounded-2xl bg-[#5C1D2D] border border-[#7A2940] text-center space-y-3 shadow-md">
-            <CheckSquare className="w-8 h-8 text-[#FBF8F1] mx-auto" />
-            <h3 className="font-bold text-[#FBF8F1] text-sm font-display">
-              {mode === "DEMO" ? "Your Personal Confirmed Commitments" : "Real Workspace Tasks"}
-            </h3>
-            <p className="text-xs text-[#E9DFCE] max-w-md mx-auto font-medium">
-              {mode === "DEMO" 
-                ? '1 active confirmed task assigned to Rohan Varma: "Finalize OpenAPI contract endpoints for v2.1 auth gateway".'
-                : 'No tasks currently assigned in live mode. Confirm action items from the verification queue.'}
-            </p>
+          <div className="p-6 rounded-2xl bg-[#5C1D2D] border border-[#7A2940] space-y-4 shadow-md">
+            <div className="flex items-center justify-between border-b border-[#7A2940] pb-3">
+              <div className="flex items-center gap-2">
+                <CheckSquare className="w-5 h-5 text-[#FBF8F1]" />
+                <h3 className="font-bold text-[#FBF8F1] text-sm font-display">
+                  {mode === "DEMO" ? `${activeProfile.name}'s Confirmed Commitments` : "Real Workspace Tasks"}
+                </h3>
+              </div>
+              <span className="text-[11px] text-[#E9DFCE] font-medium">{activeProfile.roleTitle}</span>
+            </div>
+            {mode === "DEMO" ? (
+              <div className="space-y-3">
+                {verificationItems
+                  .filter((item) => activeProfile.id === "tanishka" || item.owner === activeProfile.name)
+                  .map((item) => (
+                    <div key={item.id} className="p-4 rounded-xl bg-[#4A1724] border border-[#681F32] flex items-center justify-between gap-4">
+                      <div>
+                        <div className="text-xs font-bold text-[#FBF8F1]">{item.title}</div>
+                        <div className="text-[11px] text-[#E9DFCE] mt-0.5">
+                          Owner: {item.owner} • Deadline: {item.deadline}
+                        </div>
+                      </div>
+                      <TrustBadge
+                        state="CONFIRMED"
+                        customLabel={confirmedTasks[item.id] ? "CONFIRMED" : "ASSIGNED"}
+                      />
+                    </div>
+                  ))}
+                {activeProfile.id === "sarah" && (
+                  <div className="p-4 rounded-xl bg-[#4A1724] border border-[#681F32] flex items-center justify-between gap-4">
+                    <div>
+                      <div className="text-xs font-bold text-[#FBF8F1]">Verify Oct 15 telemetry compliance audit window</div>
+                      <div className="text-[11px] text-[#E9DFCE] mt-0.5">Owner: Sarah Jenkins • Deadline: Oct 15</div>
+                    </div>
+                    <TrustBadge state="CONFLICTING" customLabel="REVIEWING" />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="text-xs text-[#E9DFCE] font-medium">
+                No tasks currently assigned in live mode. Confirm action items from the verification queue.
+              </p>
+            )}
           </div>
         )}
 
