@@ -3,7 +3,7 @@
 > **"AI proposes, humans decide."**
 > Noted Ma'am turns spoken meetings (including **Hinglish**, English, and multilingual calls) into clear decisions, accountable tasks, and searchable team memory — while keeping humans in control before any commitment becomes official.
 
-![Noted Ma'am Landing Page](docs/screenshots/landing.png)
+![Noted Ma'am Landing Page](docs/screenshots/landing-burgundy.png)
 
 ---
 
