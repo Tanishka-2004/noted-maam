@@ -46,7 +46,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     id: "mock-user-123",
     email: "architect@google.com",
     is_active: true,
-    created_at: new Date().toISOString()
+    created_at: "2026-07-01T00:00:00.000Z"
   });
   const [status, setStatus] = useState<AuthStatus>("AUTHENTICATED");
   const refreshTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -70,7 +70,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       id: "mock-user-123",
       email: email || "architect@google.com",
       is_active: true,
-      created_at: new Date().toISOString()
+      created_at: "2026-07-01T00:00:00.000Z"
     });
     router.push("/dashboard");
   };
